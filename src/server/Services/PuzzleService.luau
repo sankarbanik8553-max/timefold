@@ -56,6 +56,28 @@ function PuzzleService.SyncLevel(player: Player, levelId: number)
 			sendPuzzleState(player, id, { Solved = data.SolvedPuzzles[id] == true, Lit = {} })
 		end
 	end
+	-- Plants Aerin can wake: dormant unless grown in this level attempt.
+	local session = SessionService.Get(player)
+	for _, bud in CollectionService:GetTagged(Constants.Tags.Growable) do
+		local growId = bud:GetAttribute(Attr.GrowId)
+		if type(growId) == "string" and bud:GetAttribute(Attr.LevelId) == levelId then
+			sendPuzzleState(
+				player,
+				PuzzleService.GrowthStateId(growId),
+				{ Solved = session.Grown[growId] == true }
+			)
+		end
+	end
+end
+
+-- Public state id for a growable plant, used by TF_PuzzleDriven geometry.
+function PuzzleService.GrowthStateId(growId: string): string
+	return "Growth:" .. growId
+end
+
+-- Sends a growth result to the client (called by NatureService).
+function PuzzleService.SendGrowth(player: Player, growId: string)
+	sendPuzzleState(player, PuzzleService.GrowthStateId(growId), { Solved = true, Result = "Grown" })
 end
 
 function PuzzleService.AllSolved(player: Player, levelId: number): boolean
@@ -65,6 +87,30 @@ function PuzzleService.AllSolved(player: Player, levelId: number): boolean
 		end
 	end
 	return true
+end
+
+-- Applies one input to a puzzle of either kind and returns the next public
+-- state. Pure rules live in PuzzleLogic; this only stores the result.
+local function stepPuzzle(session: any, puzzle: PuzzleConfig.PuzzleDef, inputId: string): (string, { string })
+	if puzzle.Kind == "Set" then
+		local activated = session.PuzzleSets[puzzle.Id] or {}
+		local nextSet, result = PuzzleLogic.SetStep(puzzle.Solution, puzzle.Inputs or {}, activated, inputId)
+		if result ~= "Ignored" then
+			session.PuzzleSets[puzzle.Id] = nextSet
+		end
+		local lit = {}
+		for id in nextSet do
+			table.insert(lit, id)
+		end
+		table.sort(lit)
+		return result, lit
+	end
+	local progress = session.PuzzleProgress[puzzle.Id] or 0
+	local nextProgress, result = PuzzleLogic.SequenceStep(puzzle.Solution, progress, inputId)
+	if result ~= "Ignored" then
+		session.PuzzleProgress[puzzle.Id] = nextProgress
+	end
+	return result, table.move(puzzle.Solution, 1, nextProgress, 1, {})
 end
 
 local function handlePuzzleInput(player: Player, object: Instance)
@@ -79,15 +125,13 @@ local function handlePuzzleInput(player: Player, object: Instance)
 	end
 	local session = SessionService.Get(player)
 	if puzzle.RequiresState and session.TimeState ~= puzzle.RequiresState then
+		fire(Constants.Remotes.Notify, player, "WrongTime", puzzle.RequiresState)
 		return
 	end
-	local progress = session.PuzzleProgress[puzzle.Id] or 0
-	local nextProgress, result = PuzzleLogic.SequenceStep(puzzle.Solution, progress, inputId)
+	local result, lit = stepPuzzle(session, puzzle, inputId)
 	if result == "Ignored" then
 		return
 	end
-	session.PuzzleProgress[puzzle.Id] = nextProgress
-	local lit = table.move(puzzle.Solution, 1, nextProgress, 1, {})
 	if result == "Solved" then
 		ProgressionService.MarkPuzzleSolved(player, puzzle.Id)
 		sendPuzzleState(player, puzzle.Id, { Solved = true, Lit = lit, Result = "Solved" })
@@ -121,6 +165,7 @@ local function onTriggered(object: Instance, prompt: ProximityPrompt, player: Pl
 	end
 	local requiredState = object:GetAttribute(Attr.RequiresState)
 	if type(requiredState) == "string" and session.TimeState ~= requiredState then
+		fire(Constants.Remotes.Notify, player, "WrongTime", requiredState)
 		return
 	end
 	if object:GetAttribute(Attr.RequiresTimeCore) == true and not data.HasTimeCore then

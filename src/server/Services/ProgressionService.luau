@@ -5,9 +5,11 @@
 -- client claiming progress.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CharacterConfig = require(Shared.Config.CharacterConfig)
+local GameConfig = require(Shared.Config.GameConfig)
 local LevelConfig = require(Shared.Config.LevelConfig)
 local PuzzleConfig = require(Shared.Config.PuzzleConfig)
 local DataSchema = require(Shared.Logic.DataSchema)
@@ -18,6 +20,24 @@ local PlayerDataService = require(script.Parent.PlayerDataService)
 
 local ProgressionService = {}
 
+-- True when the Studio-only test unlock is active (never on live servers).
+function ProgressionService.DebugUnlockActive(): boolean
+	return RunService:IsStudio() and GameConfig.Debug.UnlockAllCharactersInStudio == true
+end
+
+-- Characters the player may switch to right now. Same as the save, plus every
+-- character while the Studio test unlock is on. Never written to the save.
+function ProgressionService.EffectiveUnlocks(player: Player): { [string]: boolean }
+	local data = PlayerDataService.Get(player)
+	local unlocked = if data then table.clone(data.UnlockedCharacters) else {}
+	if ProgressionService.DebugUnlockActive() then
+		for id in CharacterConfig.Characters do
+			unlocked[id] = true
+		end
+	end
+	return unlocked
+end
+
 function ProgressionService.PushSnapshot(player: Player)
 	local data = PlayerDataService.Get(player)
 	if not data then
@@ -25,6 +45,15 @@ function ProgressionService.PushSnapshot(player: Player)
 	end
 	local public = DataSchema.ToPublic(data)
 	public.CanSave = PlayerDataService.CanSave(player)
+	if ProgressionService.DebugUnlockActive() then
+		local list = {}
+		for id in ProgressionService.EffectiveUnlocks(player) do
+			table.insert(list, id)
+		end
+		table.sort(list)
+		public.UnlockedCharacters = list
+		public.DebugUnlock = true
+	end
 	Remotes.Get(Constants.Remotes.ProfileSnapshot):FireClient(player, public)
 end
 
@@ -139,6 +168,16 @@ function ProgressionService.CompleteLevel(player: Player, levelId: number)
 	end
 	PlayerDataService.MarkDirty(player, true)
 	ProgressionService.PushSnapshot(player)
+end
+
+-- Fresh level starts always begin as Aaron: he carries the Time Core and must
+-- be able to finish every mandatory level.
+function ProgressionService.ResetActiveCharacter(player: Player)
+	local data = PlayerDataService.Get(player)
+	if data and data.ActiveCharacter ~= CharacterConfig.MandatoryCharacter then
+		data.ActiveCharacter = CharacterConfig.MandatoryCharacter
+		PlayerDataService.MarkDirty(player)
+	end
 end
 
 function ProgressionService.UpdateSettings(player: Player, raw: any)

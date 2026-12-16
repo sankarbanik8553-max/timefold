@@ -37,6 +37,18 @@ function TimeService.SetState(player: Player, state: string)
 	Remotes.Get(Constants.Remotes.TimeStateChanged):FireClient(player, state)
 end
 
+-- Back to the Present with Echo Sight off (used when Aaron is not active).
+function TimeService.Reset(player: Player)
+	local session = SessionService.Get(player)
+	if session.TimeState ~= Constants.TimeState.Present then
+		TimeService.SetState(player, Constants.TimeState.Present)
+	end
+	if session.EchoUntil > os.clock() then
+		session.EchoUntil = 0
+		Remotes.Get(Constants.Remotes.EchoSightChanged):FireClient(player, false, 0)
+	end
+end
+
 function TimeService.Init()
 	SecurityService.Connect(Constants.Remotes.RequestTimeShift, function(player: Player)
 		if not canUseCore(player) then

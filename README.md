@@ -2,10 +2,10 @@
 
 A cinematic side-view 3D adventure for **Roblox**, written in **Luau** and managed with **Rojo**.
 
-> **Status: Milestone 1 + 2 prototype (v0.2.0-prototype).**
-> Level 1, *The Whispering Grove* (Ancient Forest), is built as a greybox vertical slice with
-> Aaron, the Time Core, Time Shift, Echo Sight, one environmental puzzle, checkpoints, a short story
-> sequence and a main menu.
+> **Status: Milestone 3 in progress (v0.3.0-prototype).**
+> Levels 1 and 2 of the Ancient Forest are built as greyboxes: *The Whispering Grove* (Time Core,
+> Time Shift, Echo Sight, rune gate) and *Roots of the Past* (time-state platforms, echo-clue seal
+> puzzle). Aerin's Nature Manipulation works, with an optional Aerin-only route in Level 2.
 > **This build has not been opened or tested in Roblox Studio.** The code was written and checked
 > in an environment without Studio. Read [`docs/TESTING_CHECKLIST.md`](docs/TESTING_CHECKLIST.md)
 > before treating anything as working. The game is **not published**.
@@ -39,6 +39,7 @@ Delete the default `Baseplate` part after syncing (the level builds its own grou
 | **Enable Studio Access to API Services** | Game Settings → Security | Needed for DataStores in Studio. Without it the game runs in memory-only mode and says saving is unavailable. |
 | Publish the place | File → Publish to Roblox | DataStores only work in a published place. |
 | Audio IDs | `src/shared/Config/AudioConfig.luau` | Every ID is deliberately empty. Add audio you own or have licensed. |
+| Studio test unlock | `GameConfig.Debug.UnlockAllCharactersInStudio` | On by default, **Studio only**: lets you switch to Aerin, Kael and Nyra before their levels exist. Never saved; ignored on live servers. |
 
 ## Controls
 
@@ -48,7 +49,7 @@ Delete the default `Baseplate` part after syncing (the level builds its own grou
 | Jump | Space | A | Jump button |
 | Run | Left Shift (hold) | L3 | RUN toggle |
 | Interact | E | X | Tap the prompt |
-| Time Shift | Q | L1 | SHIFT button |
+| Time Shift (Aaron) / Grow (Aerin) | Q | L1 | SHIFT / GROW button |
 | Echo Sight | F | R1 | ECHO button |
 | Menu | M | Start | Menu button |
 

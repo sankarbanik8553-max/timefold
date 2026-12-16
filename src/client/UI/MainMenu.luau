@@ -1,6 +1,7 @@
 --!strict
 -- MainMenu.luau
--- Title screen: TIMEFOLD logo, Continue, New Game, Replay, Settings, Credits.
+-- Title screen: TIMEFOLD logo, Continue, New Game, Replay (one button per
+-- completed, built level), Settings, Credits.
 -- Buttons only send requests; the server decides what actually starts.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -46,7 +47,7 @@ function MainMenu.Build(parent: Instance, callbacks: Callbacks)
 	column.Name = "Column"
 	column.AnchorPoint = Vector2.new(0, 0.5)
 	column.Position = UDim2.new(0.06, 0, 0.5, 0)
-	column.Size = UDim2.new(0, 380, 0, 560)
+	column.Size = UDim2.new(0, 380, 0, 640)
 	column.BackgroundTransparency = 1
 	column.Parent = root
 	Theme.List(column, 10)
@@ -80,9 +81,17 @@ function MainMenu.Build(parent: Instance, callbacks: Callbacks)
 	local continueButton =
 		Theme.Button(column, "Continue", "Continue", callbacks.Continue, { LayoutOrder = 4, Visible = false })
 	local newGameButton = Theme.Button(column, "NewGame", "New Game", callbacks.NewGame, { LayoutOrder = 5 })
-	local replayButton = Theme.Button(column, "Replay", "Replay Level 1", function()
-		callbacks.Replay(1)
-	end, { LayoutOrder = 6, Visible = false })
+	-- One replay button per completed level that is built (filled in later).
+	local replayRow = Instance.new("Frame")
+	replayRow.Name = "ReplayRow"
+	replayRow.Size = UDim2.new(1, 0, 0, 0)
+	replayRow.AutomaticSize = Enum.AutomaticSize.Y
+	replayRow.BackgroundTransparency = 1
+	replayRow.LayoutOrder = 6
+	replayRow.Visible = false
+	replayRow.Parent = column
+	Theme.List(replayRow, 6)
+	local replayButtons: { [number]: TextButton } = {}
 	Theme.Button(column, "Settings", "Settings", callbacks.Settings, { LayoutOrder = 7 })
 	Theme.Button(column, "Credits", "Credits", callbacks.Credits, { LayoutOrder = 8 })
 
@@ -124,7 +133,28 @@ function MainMenu.Build(parent: Instance, callbacks: Callbacks)
 		if canContinue and current then
 			continueButton.Text = ("Continue  ·  Level %d: %s"):format(current.Id, current.Name)
 		end
-		replayButton.Visible = table.find(profile.CompletedLevels or {}, 1) ~= nil
+		local any = false
+		for _, def in LevelConfig.Levels do
+			local completed = table.find(profile.CompletedLevels or {}, def.Id) ~= nil
+			local show = completed and def.Built
+			if show and not replayButtons[def.Id] then
+				local levelId = def.Id
+				replayButtons[levelId] = Theme.Button(
+					replayRow,
+					"Replay" .. levelId,
+					("Replay Level %d: %s"):format(levelId, def.Name),
+					function()
+						callbacks.Replay(levelId)
+					end,
+					{ LayoutOrder = levelId, Size = UDim2.new(1, 0, 0, 44), TextSize = 17 }
+				)
+			end
+			if replayButtons[def.Id] then
+				replayButtons[def.Id].Visible = show
+			end
+			any = any or show
+		end
+		replayRow.Visible = any
 		if profile.CanSave == false then
 			status.Text = "Saving is unavailable in this session. Progress will not be kept."
 		else

@@ -70,6 +70,21 @@ function ConfigValidator.Validate(characterConfig: any, levelConfig: any, puzzle
 		if def.Built and not def.CameraBounds then
 			fail(("Built level %d needs CameraBounds"):format(index))
 		end
+		if def.Built and type(def.Origin) ~= "number" then
+			fail(("Built level %d needs an Origin"):format(index))
+		end
+	end
+
+	-- Built levels must not overlap along X (each spans its camera bounds).
+	for i, a in levels do
+		for j, b in levels do
+			if i < j and a.Built and b.Built and a.CameraBounds and b.CameraBounds then
+				local ab, bb = a.CameraBounds, b.CameraBounds
+				if ab.MinX - 40 < bb.MaxX + 40 and bb.MinX - 40 < ab.MaxX + 40 then
+					fail(("Built levels %d and %d overlap"):format(i, j))
+				end
+			end
+		end
 	end
 
 	-- Puzzles
@@ -80,8 +95,22 @@ function ConfigValidator.Validate(characterConfig: any, levelConfig: any, puzzle
 		if levels[puzzle.LevelId] == nil then
 			fail(("Puzzle %s references missing level %s"):format(id, tostring(puzzle.LevelId)))
 		end
-		if puzzle.Kind == "Sequence" and #puzzle.Solution < 2 then
-			fail(("Sequence puzzle %s needs at least 2 steps"):format(id))
+		if puzzle.Kind == "Sequence" then
+			if #puzzle.Solution < 2 then
+				fail(("Sequence puzzle %s needs at least 2 steps"):format(id))
+			end
+		elseif puzzle.Kind == "Set" then
+			if type(puzzle.Inputs) ~= "table" or #puzzle.Solution < 1 then
+				fail(("Set puzzle %s needs Inputs and a Solution"):format(id))
+			else
+				for _, input in puzzle.Solution do
+					if table.find(puzzle.Inputs, input) == nil then
+						fail(("Set puzzle %s: solution input %s is not in Inputs"):format(id, input))
+					end
+				end
+			end
+		else
+			fail(("Puzzle %s has unknown kind %s"):format(id, tostring(puzzle.Kind)))
 		end
 	end
 

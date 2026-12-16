@@ -32,6 +32,7 @@ return {
 		RuneCorrect = "",
 		RuneWrong = "",
 		PuzzleSolved = "",
+		NatureGrow = "",
 		Checkpoint = "",
 		LevelComplete = "",
 		UIClick = "",

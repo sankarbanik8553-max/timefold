@@ -20,6 +20,7 @@ local order = {
 	"AudioController",
 	"EffectsController",
 	"TimeCoreController",
+	"NatureController",
 	"PuzzleController",
 	"HintController",
 	"UIController",

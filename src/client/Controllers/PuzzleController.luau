@@ -77,6 +77,9 @@ local function onPuzzleState(puzzleId: string, state: { [string]: any })
 	elseif state.Result == "Wrong" then
 		AudioController.Play("RuneWrong")
 		EffectsController.Flash(Color3.fromRGB(255, 120, 90), 0.25)
+	elseif state.Result == "Grown" then
+		AudioController.Play("NatureGrow")
+		EffectsController.Flash(Color3.fromRGB(190, 240, 140), 0.35)
 	elseif state.Result == "Solved" then
 		AudioController.Play("PuzzleSolved")
 		EffectsController.Flash(Color3.fromRGB(150, 245, 255), 0.5)

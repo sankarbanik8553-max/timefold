@@ -93,6 +93,7 @@ function LevelService.StartLevel(player: Player, levelId: number, fresh: boolean
 	SessionService.BeginLevel(player, levelId)
 	if fresh then
 		ProgressionService.ClearLevelPuzzles(player, levelId)
+		ProgressionService.ResetActiveCharacter(player)
 	else
 		CheckpointService.RestoreFromSave(player)
 	end

@@ -28,4 +28,39 @@ function PuzzleLogic.SequenceStep(solution: { string }, progress: number, input:
 	return 0, "Wrong"
 end
 
+-- Set puzzle: every input in `solution` must be activated, in any order.
+-- `inputs` lists every input of the puzzle, including decoys. Activating a
+-- decoy clears the set. Returns a new table; `activated` is never modified.
+function PuzzleLogic.SetStep(
+	solution: { string },
+	inputs: { string },
+	activated: { [string]: boolean },
+	input: string
+): ({ [string]: boolean }, StepResult)
+	local count = 0
+	for _, id in solution do
+		if activated[id] then
+			count += 1
+		end
+	end
+	if count >= #solution then
+		return table.clone(activated), "Ignored" -- already solved
+	end
+	if table.find(inputs, input) == nil then
+		return table.clone(activated), "Ignored" -- not part of this puzzle
+	end
+	if table.find(solution, input) == nil then
+		return {}, "Wrong" -- a decoy
+	end
+	if activated[input] then
+		return table.clone(activated), "Ignored" -- already lit
+	end
+	local nextSet = table.clone(activated)
+	nextSet[input] = true
+	if count + 1 == #solution then
+		return nextSet, "Solved"
+	end
+	return nextSet, "Progress"
+end
+
 return PuzzleLogic

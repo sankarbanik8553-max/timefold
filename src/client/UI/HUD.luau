@@ -221,6 +221,27 @@ function HUD.Build(parent: Instance, callbacks: Callbacks)
 	local dialogueToken = 0
 	local hasCore = false
 	local isTouch = false
+	local activeId = "Aaron"
+
+	-- Aaron's panel shows the Time Core; Aerin's shows Nature Manipulation.
+	local function abilityReady(): boolean
+		return (activeId == "Aaron" and hasCore) or activeId == "Aerin"
+	end
+
+	local function refreshAbilities()
+		local ready = abilityReady()
+		core.Visible = ready
+		touch.Visible = isTouch and ready
+		shiftButton.Visible = ready
+		echoButton.Visible = activeId == "Aaron" and hasCore
+		barBack.Visible = activeId == "Aaron"
+		shiftButton.Text = if activeId == "Aerin" then "GROW" else "SHIFT"
+		if activeId == "Aerin" then
+			stateLabel.Text = "NATURE  ·  wake sleeping plants"
+			stateLabel.TextColor3 = Theme.Colors.Nature
+			echoLabel.Text = "Nature Manipulation: ready"
+		end
+	end
 
 	function api.SetVisible(visible: boolean)
 		root.Visible = visible
@@ -228,9 +249,7 @@ function HUD.Build(parent: Instance, callbacks: Callbacks)
 
 	function api.SetDevice(device: string)
 		isTouch = device == "Touch"
-		touch.Visible = isTouch and hasCore
-		shiftButton.Visible = hasCore
-		echoButton.Visible = hasCore
+		refreshAbilities()
 		-- Keep the dialogue clear of the thumbstick and buttons on phones.
 		dialogue.Size = if isTouch then UDim2.new(0.46, 0, 0, 112) else UDim2.new(0.6, 0, 0, 112)
 		dialogue.Position = if isTouch then UDim2.new(0.47, 0, 1, -16) else UDim2.new(0.5, 0, 1, -16)
@@ -245,16 +264,27 @@ function HUD.Build(parent: Instance, callbacks: Callbacks)
 			portrait.BackgroundColor3 = rgb(def.Appearance.Jacket)
 		end
 		hasCore = profile.HasTimeCore == true
-		core.Visible = hasCore
-		touch.Visible = isTouch and hasCore
+		local previous = activeId
+		activeId = if def then def.Id else "Aaron"
+		refreshAbilities()
+		if previous ~= activeId and activeId == "Aaron" then
+			api.SetTimeState("Present")
+			echoLabel.Text = "Echo Sight: ready"
+		end
 	end
 
 	function api.SetTimeState(state: string)
+		if activeId ~= "Aaron" then
+			return
+		end
 		stateLabel.Text = if state == "Past" then "PAST  ·  what was" else "PRESENT  ·  what is"
 		stateLabel.TextColor3 = if state == "Past" then Theme.Colors.Past else Theme.Colors.Cyan
 	end
 
 	function api.SetEcho(active: boolean, duration: number)
+		if activeId ~= "Aaron" then
+			return
+		end
 		if active then
 			echoLabel.Text = "Echo Sight: active"
 			bar.Size = UDim2.fromScale(1, 1)

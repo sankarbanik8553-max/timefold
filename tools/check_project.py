@@ -76,7 +76,7 @@ for path in luau_files:
     for m in re.finditer(r"(?:Constants\.Remotes|\bR)\.(\w+)", text):
         if m.group(1) not in remotes:
             problems.append(f"{rel}: unknown remote {m.group(1)}")
-    for m in re.finditer(r'DialogueId = "(\w+)"', text):
+    for m in re.finditer(r'(?:DialogueId = |kit:Inscription\(parent, "\w+", [\d.]+, )"(\w+)"', text):
         if m.group(1) not in dialogue_ids:
             problems.append(f"{rel}: unknown dialogue {m.group(1)}")
     for m in re.finditer(r'PlayDialogue, player, "(\w+)"', text):
@@ -85,7 +85,7 @@ for path in luau_files:
     for m in re.finditer(r'(?:SolvedDialogue|WrongDialogue) = "(\w+)"', text):
         if m.group(1) not in dialogue_ids:
             problems.append(f"{rel}: unknown dialogue {m.group(1)}")
-    for m in re.finditer(r'hintZone\(parent, "(\w+)"', text):
+    for m in re.finditer(r'(?:hintZone\(parent|kit:HintZone\(parent), "(\w+)"', text):
         if m.group(1) not in hint_ids:
             problems.append(f"{rel}: unknown hint {m.group(1)}")
 

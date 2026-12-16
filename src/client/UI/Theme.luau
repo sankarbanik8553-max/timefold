@@ -15,6 +15,7 @@ Theme.Colors = {
 	Text = Color3.fromRGB(232, 240, 250),
 	Muted = Color3.fromRGB(150, 170, 195),
 	Past = Color3.fromRGB(255, 200, 140),
+	Nature = Color3.fromRGB(150, 214, 90),
 	Danger = Color3.fromRGB(255, 130, 110),
 	Locked = Color3.fromRGB(90, 100, 120),
 }

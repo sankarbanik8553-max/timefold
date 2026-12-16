@@ -72,12 +72,80 @@ local S: { [string]: Sequence } = {
 			{ Speaker = "Aaron", Text = "...Hello? Is someone there?" },
 		},
 	},
+
+	-- Level 2: Roots of the Past ------------------------------------------------
+	L2_Intro = {
+		Id = "L2_Intro",
+		Lines = {
+			{ Speaker = "Aaron", Text = "The path keeps going. Paved stone, under all these roots." },
+			{ Speaker = "Aaron", Text = "Half this ground isn't here anymore. Or isn't here yet." },
+		},
+	},
+	L2_PlatformsSeen = {
+		Id = "L2_PlatformsSeen",
+		Lines = {
+			{
+				Speaker = "Aaron",
+				Text = "Stumps in one time, fallen trunks in the other. The pillars stay put.",
+			},
+		},
+	},
+	L2_SealInscription = {
+		Id = "L2_SealInscription",
+		Lines = {
+			{
+				Speaker = "Inscription",
+				Text = "THREE HANDS CLOSED THE WAY. THEIR WARMTH REMAINS.",
+				Style = "Inscription",
+			},
+			{ Speaker = "Aaron", Text = "Five stones, all covered in moss. Only three of them matter." },
+		},
+	},
+	L2_SealsWrong = {
+		Id = "L2_SealsWrong",
+		Lines = {
+			{ Speaker = "Aaron", Text = "Nothing. That one was just a rock. The others went dark again." },
+		},
+	},
+	L2_SealsOpen = {
+		Id = "L2_SealsOpen",
+		Lines = {
+			{ Speaker = "Aaron", Text = "The roots are pulling back. Like they remember being told to." },
+		},
+	},
+	L2_DormantRoots = {
+		Id = "L2_DormantRoots",
+		Lines = {
+			{
+				Speaker = "Aaron",
+				Text = "These roots are alive, just... asleep. I can't do anything with them.",
+			},
+		},
+	},
+	L2_Memory = {
+		Id = "L2_Memory",
+		Lines = {
+			{
+				Speaker = "Memory Fragment",
+				Text = "Market day. Lanterns on every bridge. The trees were planted, not wild.",
+				Style = "Whisper",
+			},
+			{ Speaker = "Aaron", Text = "This forest was a city." },
+		},
+	},
+	L2_Outro = {
+		Id = "L2_Outro",
+		Lines = {
+			{ Speaker = "Aaron", Text = "Whoever lived here didn't leave. Something stopped them mid-step." },
+		},
+	},
 }
 
 return {
 	Sequences = S,
 	SpeakerColors = {
 		Aaron = { 64, 232, 255 },
+		Aerin = { 150, 214, 90 },
 		Inscription = { 230, 210, 150 },
 		["Memory Fragment"] = { 170, 200, 255 },
 		["???"] = { 200, 120, 255 },

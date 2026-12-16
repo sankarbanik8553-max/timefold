@@ -6,7 +6,7 @@
 local GameConfig = {
 	Title = "TIMEFOLD",
 	Subtitle = "The World That Changes",
-	Version = "0.2.0-prototype",
+	Version = "0.3.0-prototype",
 
 	Data = {
 		StoreName = "TimefoldPlayerData_v1",
@@ -55,6 +55,14 @@ local GameConfig = {
 		-- Requests per second allowed per remote, per player (token bucket).
 		DefaultRate = 4,
 		DefaultBurst = 6,
+	},
+
+	Debug = {
+		-- Studio only (RunService:IsStudio()); ignored on live servers.
+		-- Aerin, Kael and Nyra are recruited in levels that are not built yet, so
+		-- this lets testers switch to them. The unlock is applied in memory and is
+		-- never written to the save.
+		UnlockAllCharactersInStudio = true,
 	},
 }
 

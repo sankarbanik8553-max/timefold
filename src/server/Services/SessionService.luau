@@ -17,7 +17,10 @@ export type Session = {
 	LastShift: number,
 	EchoUntil: number,
 	LastEcho: number,
-	PuzzleProgress: { [string]: number },
+	PuzzleProgress: { [string]: number }, -- Sequence puzzles: correct inputs so far
+	PuzzleSets: { [string]: { [string]: boolean } }, -- Set puzzles: inputs lit so far
+	Grown: { [string]: boolean }, -- GrowIds Aerin has woken in this level attempt
+	LastGrow: number,
 	SwitchesUsed: number,
 	CheckpointOrder: number,
 	CheckpointId: string?,
@@ -38,6 +41,9 @@ function SessionService.Get(player: Player): Session
 			EchoUntil = 0,
 			LastEcho = 0,
 			PuzzleProgress = {},
+			PuzzleSets = {},
+			Grown = {},
+			LastGrow = 0,
 			SwitchesUsed = 0,
 			CheckpointOrder = 0,
 			CheckpointId = nil,
@@ -56,6 +62,8 @@ function SessionService.BeginLevel(player: Player, levelId: number)
 	s.TimeState = Constants.TimeState.Present
 	s.EchoUntil = 0
 	s.PuzzleProgress = {}
+	s.PuzzleSets = {}
+	s.Grown = {}
 	s.SwitchesUsed = 0
 	s.CheckpointOrder = 0
 	s.CheckpointId = nil

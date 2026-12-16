@@ -98,7 +98,8 @@ local function addSignatureParts(character: Model, def: CharacterConfig.Characte
 		weld(tail, torso, CFrame.new(0.45, torso.Size.Y / 2 - 0.7, 0.65) * CFrame.Angles(math.rad(12), 0, 0))
 		tail.Parent = folder
 	end
-	if arm then
+	-- Only Aaron wears the Time Core.
+	if arm and def.Id == CharacterConfig.MandatoryCharacter then
 		local core = makePart(
 			"TimeCore",
 			Vector3.new(0.35, 0.75, 0.75),
@@ -186,7 +187,7 @@ function CharacterService.Init(services: any)
 		local ok, reason = SwitchRules.CanSwitch({
 			Target = target,
 			Current = data.ActiveCharacter,
-			Unlocked = data.UnlockedCharacters,
+			Unlocked = ProgressionService.EffectiveUnlocks(player),
 			KnownCharacters = CharacterConfig.Characters,
 			SwitchesUsed = session.SwitchesUsed,
 			MaxSwitches = GameConfig.Switching.MaxSwitchesPerLevel,
@@ -197,9 +198,19 @@ function CharacterService.Init(services: any)
 			return
 		end
 		session.SwitchesUsed += 1
+		-- The debug unlock is in memory only; save the character only if it is
+		-- really unlocked so the save never holds a character it can't load.
 		data.ActiveCharacter = target
-		PlayerDataService.MarkDirty(player)
+		if data.UnlockedCharacters[target] then
+			PlayerDataService.MarkDirty(player)
+		end
+		-- Only Aaron carries the Time Core: everyone else sees the Present.
+		if target ~= CharacterConfig.MandatoryCharacter then
+			services.TimeService.Reset(player)
+		end
 		ProgressionService.PushSnapshot(player)
+		local left = GameConfig.Switching.MaxSwitchesPerLevel - session.SwitchesUsed
+		Remotes.Get(Constants.Remotes.Notify):FireClient(player, "Switched", ("%s|%d"):format(target, left))
 		-- Respawn at the same checkpoint as the new character. Puzzle progress
 		-- is stored on the server, so nothing is reset.
 		services.LevelService.Respawn(player, "Switch")

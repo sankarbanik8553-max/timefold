@@ -36,10 +36,12 @@ Legend: ✅ code written (Studio test pending) · 🟡 partial · ⬜ not starte
 | Feature | Status | Notes |
 |---|---|---|
 | Aaron playable with signature look | 🟡 | Greybox look via HumanoidDescription + parts |
-| Recruitment: Aerin L3, Kael L6, Nyra L10 | 🟡 | Unlock logic done; levels not built |
+| Recruitment: Aerin L3, Kael L6, Nyra L10 | 🟡 | Unlock logic done; levels not built. Studio-only test unlock for testing |
 | Switching rules (checkpoint only, unlocked, max 3 per level, no puzzle reset) | ✅ | Server-validated, unit-tested |
 | Character select panel with lock reasons | ✅ | |
-| Aerin — Nature Manipulation | ⬜ | |
+| Aerin — Nature Manipulation | ✅ | Grow buds into vine ladder / root bridge; server-validated |
+| Primary ability input per character | ✅ | Q / LB / touch button: SHIFT for Aaron, GROW for Aerin |
+| Companions see only the Present; fresh levels start as Aaron | ✅ | |
 | Kael — Temporal Control | ⬜ | |
 | Nyra — Tech Manipulation | ⬜ | |
 
@@ -47,7 +49,10 @@ Legend: ✅ code written (Studio test pending) · 🟡 partial · ⬜ not starte
 | Feature | Status | Notes |
 |---|---|---|
 | Level 1 The Whispering Grove | 🟡 | Greybox, playable path; art pass needed |
-| Levels 2–20 | ⬜ | Names, objectives and story are in `LevelConfig` |
+| Level 2 Roots of the Past | 🟡 | Greybox: time-state platforms, echo-clue seal puzzle, optional Aerin route |
+| Levels 3–20 | ⬜ | Names, objectives and story are in `LevelConfig` |
+| Set puzzle kind (any order, decoys) | ✅ | Unit-tested |
+| Replay any completed level from the menu | ✅ | |
 | 8 regions with distinct palettes | 🟡 | Lighting presets in config; only Ancient Forest used |
 | The Keeper revealed gradually | 🟡 | One unnamed whisper at end of Level 1 |
 | Aaron's ancestry kept hidden early | ✅ | Not mentioned anywhere in Level 1 |

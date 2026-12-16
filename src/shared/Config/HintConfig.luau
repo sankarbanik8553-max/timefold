@@ -12,5 +12,8 @@ return {
 		EchoSight = "Press {EchoSight} to use Echo Sight and see traces of the past.",
 		Gate = "The gate only exists in the Past. Echo Sight may reveal the rune order.",
 		Checkpoint = "Checkpoint reached.",
+		Platforms = "Some platforms exist in only one time. Stand on a stone pillar, then {TimeShift} before you jump.",
+		Seals = "Use {EchoSight} in the Present to see which stones were touched.",
+		Grow = "As Aerin, stand near a glowing bud and press {Grow} to wake it.",
 	} :: { [string]: string },
 }

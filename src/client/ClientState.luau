@@ -47,4 +47,10 @@ function ClientState.HasTimeCore(): boolean
 	return ClientState.Profile ~= nil and ClientState.Profile.HasTimeCore == true
 end
 
+-- The character the player is currently playing ("Aaron" until told otherwise).
+function ClientState.ActiveCharacter(): string
+	local profile = ClientState.Profile
+	return if profile and type(profile.ActiveCharacter) == "string" then profile.ActiveCharacter else "Aaron"
+end
+
 return ClientState

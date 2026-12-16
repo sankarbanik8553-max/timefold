@@ -1,9 +1,9 @@
 --!strict
 -- LevelConfig.luau
 -- The canon 8 regions and 20 levels (4+2+2+3+2+2+3+2).
--- `Built = true` means geometry exists in the project. Only Level 1 is built in
--- the current milestone; the rest are design entries that drive menus, saves
--- and the roadmap.
+-- `Built = true` means geometry exists in the project. Levels 1 and 2 are built
+-- in the current milestone; the rest are design entries that drive menus,
+-- saves and the roadmap.
 
 export type ChapterDef = {
 	Id: number,
@@ -26,6 +26,8 @@ export type LevelDef = {
 	Built: boolean,
 	-- Camera bounds along the side-view plane (world X / Y), only for built levels.
 	CameraBounds: { MinX: number, MaxX: number, MinY: number, MaxY: number }?,
+	-- World X of the level's local origin, so built levels never overlap.
+	Origin: number?,
 	Story: string,
 }
 
@@ -300,9 +302,14 @@ local Levels: { LevelDef } = {
 	),
 }
 
--- Level 1 is built in this milestone (procedural greybox, see server/World).
+-- Levels 1 and 2 are built (procedural greybox, see server/World).
 Levels[1].Built = true
 Levels[1].CameraBounds = { MinX = -6, MaxX = 226, MinY = 4, MaxY = 40 }
+-- Each built level sits at its own X origin so levels never overlap.
+Levels[1].Origin = 0
+Levels[2].Built = true
+Levels[2].Origin = 1000
+Levels[2].CameraBounds = { MinX = 994, MaxX = 1254, MinY = 4, MaxY = 40 }
 
 local LevelConfig = {
 	Chapters = Chapters,

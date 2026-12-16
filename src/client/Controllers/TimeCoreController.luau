@@ -25,8 +25,16 @@ TimeCoreController.Blocked = Signal.new() -- () shift refused because something 
 local player = Players.LocalPlayer
 local echoToken = 0
 
+-- Only Aaron carries the Time Core.
+local function coreUsable(): boolean
+	return ClientState.InLevel
+		and not ClientState.InputLocked
+		and ClientState.HasTimeCore()
+		and ClientState.ActiveCharacter() == "Aaron"
+end
+
 local function requestShift()
-	if not ClientState.InLevel or ClientState.InputLocked or not ClientState.HasTimeCore() then
+	if not coreUsable() then
 		return
 	end
 	local character = player.Character
@@ -43,12 +51,7 @@ local function requestShift()
 end
 
 local function requestEcho()
-	if
-		not ClientState.InLevel
-		or ClientState.InputLocked
-		or not ClientState.HasTimeCore()
-		or ClientState.EchoActive
-	then
+	if not coreUsable() or ClientState.EchoActive then
 		return
 	end
 	Remotes.Get(Constants.Remotes.RequestEchoSight):FireServer()

@@ -49,4 +49,13 @@ what really caused the Fracture, who kept the experiment running, and how to res
 - **Memory:** a Chronari researcher's echo.
 - **Outro:** Aaron steps through; an unseen voice: *"Another Core has woken. Interesting."*
 
+## Level 2 script summary
+
+- **Intro:** paved road under the roots; "half this ground isn't here anymore — or isn't here yet."
+- **Seal inscription:** "Three hands closed the way. Their warmth remains."
+- **Seals wrong / open:** feedback for the set puzzle; the roots pull back "like they remember being told to."
+- **Sleeping roots:** Aaron notices living roots he can't wake (sets up Aerin without naming her).
+- **Memory (Aerin route):** a market day, lanterns on bridges; "This forest was a city."
+- **Outro:** "Something stopped them mid-step." (the Great Fracture, not yet named)
+
 Dialogue lives in `src/shared/Config/DialogueConfig.luau`.

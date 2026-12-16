@@ -8,7 +8,7 @@ These offline checks were run and passed in the development container:
 
 | Check | Command | Result |
 |---|---|---|
-| Pure-logic unit tests (26) — config validation, save sanitize/migrate, puzzle sequence, switching rules, rate limiter | `tools/luau-runner/target/release/luau-runner tests/run.luau` | 26 passed, 0 failed |
+| Pure-logic unit tests (33) — config validation, save sanitize/migrate, sequence and set puzzles, switching rules, rate limiter, level overlap | `tools/luau-runner/target/release/luau-runner tests/run.luau` | 33 passed, 0 failed |
 | Cross-reference check — require paths, remote names, dialogue ids, hint ids | `python3 tools/check_project.py` | OK |
 | Formatting | `stylua --check src tests` | Clean |
 | Lint | `selene src tests` | 0 errors, 0 warnings |
@@ -74,6 +74,30 @@ Mark each with ✅ / ❌ and a note.
 ### Characters
 - [ ] Characters panel shows Aaron active; others locked with "joins in Level N"
 - [ ] Switch button refused away from a checkpoint
+
+### Level 2 — Roots of the Past
+- [ ] Continue after finishing Level 1 starts Level 2 at its own location (no overlap with Level 1)
+- [ ] Camera stays inside Level 2 bounds
+- [ ] Grove: route Past stump → pillar → Present trunk → pillar → Past root bridge works at walk speed
+- [ ] Falling in the grove sends you back to the start checkpoint within about a second
+- [ ] Seals: Echo Sight in the Present shows handprints on stones 2, 4, 5
+- [ ] Any order of 2, 4, 5 opens the root gate; a decoy clears lit seals with the "wrong" line
+- [ ] Pressing a stone in the Past shows "only responds in the Present"
+- [ ] Exit refused before the seals are solved; completes the level after
+
+### Aerin (Studio test unlock on)
+- [ ] Characters panel shows Aerin as Available in Studio
+- [ ] Switch to Aerin at Checkpoint 3: HUD shows NATURE panel, touch button reads GROW, ECHO hidden
+- [ ] Switching in the Past returns the world to the Present; Q does not Time Shift as Aerin
+- [ ] Aerin has no Time Core glow on her wrist
+- [ ] "Grow" hint appears near the sleeping roots only as Aerin
+- [ ] Q near the first bud grows the vine ladder; ladder is climbable
+- [ ] Q on the ledge near the second bud grows the root bridge; memory fragment can be taken
+- [ ] Q with no bud nearby shows "No sleeping plant close enough"
+- [ ] Growth stays after switching back to Aaron and after a respawn
+- [ ] Switch counter toast counts down (3 per level); 4th switch refused
+- [ ] Replaying a level starts as Aaron
+- [ ] With the test unlock off (or on a live server), Aerin stays locked
 
 ### Devices
 - [ ] Keyboard + mouse

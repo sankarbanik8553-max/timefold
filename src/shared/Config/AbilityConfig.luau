@@ -11,6 +11,7 @@ export type AbilityDef = {
 	Description: string,
 	Cooldown: number,
 	Duration: number?, -- for timed abilities
+	Range: number?, -- for targeted abilities, in studs
 	Milestone: number, -- roadmap milestone where it is implemented
 	Implemented: boolean,
 }
@@ -41,8 +42,9 @@ local Abilities: { [string]: AbilityDef } = {
 		Owner = "Aerin",
 		Description = "Grow vines, restore natural bridges and wake ancient plant mechanisms.",
 		Cooldown = 1,
+		Range = 12,
 		Milestone = 3,
-		Implemented = false,
+		Implemented = true,
 	},
 	TemporalControl = {
 		Id = "TemporalControl",

@@ -23,6 +23,10 @@ Constants.Tags = table.freeze({
 	Interactable = "TF_Interactable",
 	-- Object whose state is driven by a puzzle. Attributes: PuzzleId, PuzzleRole.
 	PuzzleDriven = "TF_PuzzleDriven",
+	-- Dormant plant Aerin can wake with Nature Manipulation. Attributes: GrowId, LevelId.
+	-- The grown geometry is tagged TF_PuzzleDriven with PuzzleId "Growth:<GrowId>"
+	-- and PuzzleRole "ShowWhenSolved".
+	Growable = "TF_Growable",
 })
 
 Constants.Attributes = table.freeze({
@@ -39,6 +43,8 @@ Constants.Attributes = table.freeze({
 	PuzzleRole = "PuzzleRole", -- e.g. "Door"
 	RequiresState = "RequiresState", -- prompt only usable in this temporal state
 	RequiresTimeCore = "RequiresTimeCore",
+	GrowId = "GrowId",
+	RequiresCharacter = "RequiresCharacter", -- hint zone only shown for this character
 })
 
 Constants.TimeState = table.freeze({
@@ -54,6 +60,7 @@ Constants.Remotes = table.freeze({
 	RequestTimeShift = "RequestTimeShift",
 	RequestEchoSight = "RequestEchoSight",
 	RequestCharacterSwitch = "RequestCharacterSwitch", -- (characterId)
+	RequestNatureGrow = "RequestNatureGrow", -- Aerin: wake the nearest dormant plant
 	UpdateSettings = "UpdateSettings", -- (settings table)
 	ReturnToMenu = "ReturnToMenu",
 	-- server -> client

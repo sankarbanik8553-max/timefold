@@ -25,9 +25,15 @@ traverse, combine) → checkpoint → story beat → next space.
 |---|---|---|---|
 | Time Shift | Aaron | Implemented | Toggle Present ↔ Past (0.6 s cooldown). Objects from the other time become ghosts with no collision. Refused if it would trap the player inside geometry. |
 | Echo Sight | Aaron | Implemented | 6 s reveal of echoes: traces, footprints, numerals, memories (2 s cooldown). |
-| Nature Manipulation | Aerin | Milestone 3 | Grow / move vines, roots and platforms. |
+| Nature Manipulation | Aerin | Implemented | Wake the nearest sleeping bud within 12 studs (1 s cooldown): vine ladders, root bridges. Growth lasts for the level attempt. |
 | Temporal Control | Kael | Milestone 3 | Slow or freeze local time on objects. |
 | Tech Manipulation | Nyra | Milestone 3 | Power, repair and redirect Chronari machines. |
+
+## Who uses which input
+
+The primary ability input belongs to the active character: Time Shift for Aaron, Grow for Aerin.
+Only Aaron carries the Time Core, so switching to a companion returns the world to the Present and
+ends Echo Sight. Every fresh level starts as Aaron.
 
 ## Character switching rules
 
@@ -37,6 +43,9 @@ traverse, combine) → checkpoint → story beat → next space.
 - Switching never resets puzzle progress.
 - Every refusal gives a clear message.
 - All checks are done on the server.
+- **Open design question:** a player who uses all 3 switches and ends on a companion cannot use the
+  Time Core until they restart the level (Replay from the menu resets switches and starts as Aaron).
+  Options: let a switch back to Aaron not count, or keep the rule as written. Needs your decision.
 
 ## Structure
 

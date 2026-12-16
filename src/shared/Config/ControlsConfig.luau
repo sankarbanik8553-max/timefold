@@ -2,6 +2,9 @@
 -- ControlsConfig.luau
 -- Control labels per device and the bindings used by InputController.
 -- Key names are Enum.KeyCode member names so this file stays Roblox-free.
+--
+-- "TimeShift" is the primary ability slot: Time Shift for Aaron, Nature
+-- Manipulation (Grow) for Aerin. Kael and Nyra will use the same slot.
 
 return {
 	Bindings = {
@@ -27,6 +30,7 @@ return {
 			Run = "L3",
 			Interact = "X",
 			TimeShift = "LB",
+			Grow = "LB",
 			EchoSight = "RB",
 			Menu = "Start",
 		},
@@ -36,6 +40,7 @@ return {
 			Run = "The RUN button",
 			Interact = "Tap the prompt",
 			TimeShift = "The SHIFT button",
+			Grow = "The GROW button",
 			EchoSight = "The ECHO button",
 			Menu = "The menu button",
 		},

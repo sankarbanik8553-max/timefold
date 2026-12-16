@@ -258,6 +258,24 @@ function UIController.Init()
 			EffectsController.Flash(Color3.fromRGB(150, 245, 255), 0.6)
 		elseif kind == "Discovery" then
 			hud.Toast("Memory fragment discovered.", 3)
+		elseif kind == "WrongTime" then
+			if detail == "Past" or detail == "Present" then
+				hud.Toast(("Nothing happens. This only responds in the %s."):format(detail), 3)
+			end
+		elseif kind == "Grown" then
+			hud.Toast("The roots wake.", 2.5)
+		elseif kind == "NothingToGrow" then
+			hud.Toast("No sleeping plant close enough. Find a glowing bud.", 3)
+		elseif kind == "Switched" then
+			local id, left = string.match(detail, "^(%w+)|(%d+)$")
+			if id and left then
+				local plural = if left == "1" then "switch" else "switches"
+				local note = if id ~= "Aaron" then " Only Aaron can use the Time Core." else ""
+				hud.Toast(
+					("Now playing as %s. %s %s left in this level.%s"):format(id, left, plural, note),
+					4.5
+				)
+			end
 		elseif kind == "SwitchRefused" then
 			hud.Toast((SWITCH_REASONS :: any)[detail] or "You cannot switch characters right now.", 3.5)
 		elseif kind == "NotBuilt" then

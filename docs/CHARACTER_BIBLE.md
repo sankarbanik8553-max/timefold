@@ -12,8 +12,9 @@
 
 ## Aerin — The Nature Keeper
 - **Joins:** Level 3, *The Keeper of Leaves*.
-- **Ability:** Nature Manipulation.
-- **Look:** Brown hair, green jacket, leaf-green accents.
+- **Ability:** Nature Manipulation — wakes sleeping buds into vine ladders and root bridges
+  (implemented; first used on the optional Level 2 route on replay).
+- **Look:** Brown hair, green jacket, leaf-green accents. No Time Core.
 - **Voice:** Calm and grounded; speaks about the forest as if it were alive.
 
 ## Kael — The Time Walker

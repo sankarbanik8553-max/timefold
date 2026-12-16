@@ -31,6 +31,7 @@ local services = {
 	CheckpointService = require(Services.CheckpointService),
 	TimeService = require(Services.TimeService),
 	PuzzleService = require(Services.PuzzleService),
+	NatureService = require(Services.NatureService),
 	LevelService = require(Services.LevelService),
 }
 
@@ -44,6 +45,7 @@ local initOrder = {
 	"CheckpointService",
 	"PuzzleService",
 	"TimeService",
+	"NatureService",
 	"CharacterService",
 	"PlayerDataService", -- last: starts loading players once every listener exists
 }

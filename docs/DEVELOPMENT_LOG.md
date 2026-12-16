@@ -1,5 +1,30 @@
 # Development Log
 
+## 2026-12-16 — v0.3.0-prototype: Milestone 3 start (Aerin, Level 2)
+
+**Environment:** same container, still no Roblox Studio. Nothing below has been run in Roblox.
+
+### Done
+- Aerin's **Nature Manipulation**: `NatureService` (server) + `NatureController` (client). The
+  primary ability input now belongs to the active character (Aaron: Time Shift, Aerin: Grow).
+- Switching to a companion returns the world to the Present and ends Echo Sight; only Aaron wears
+  the Time Core; fresh level starts always begin as Aaron. Switch toast shows switches left.
+- **Level 2, Roots of the Past** (greybox) at world X 1000: time-state platform grove, echo-clue
+  seal puzzle, root gate, optional Aerin route (vine ladder + root bridge to a memory fragment).
+- New **Set** puzzle kind (any order, decoys reset) with unit tests.
+- `World/Kit.luau` shared level pieces with per-level origin; validator rejects overlapping levels.
+- Main menu replays any completed built level. "Only responds in the Present/Past" feedback.
+- Studio-only character test unlock (never saved).
+
+### Decisions
+- **Aerin does not appear in Level 2's story.** Canon has her join in Level 3, so the Level 2 route
+  is optional and opens on replay. No canon was changed.
+- Growth is per level attempt, not saved, like puzzle input progress.
+
+### Open questions for approval
+- Switch limit edge case (see GAME_DESIGN "Character switching rules").
+
+
 ## 2026-12-16 — v0.2.0-prototype: Milestones 1 + 2 (foundation, Time Core, Level 1)
 
 **Environment:** Linux container. No Roblox Studio. Tools: Rojo 7.8.0, StyLua 2.7.0, Selene 0.33.0,

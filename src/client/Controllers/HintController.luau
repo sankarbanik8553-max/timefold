@@ -43,6 +43,9 @@ function HintController.Init()
 						zone:IsA("BasePart")
 						and not seen[zone]
 						and (zone:GetAttribute("RequiresTimeCore") ~= true or ClientState.HasTimeCore())
+						and (zone:GetAttribute("RequiresCharacter") == nil or zone:GetAttribute(
+							"RequiresCharacter"
+						) == ClientState.ActiveCharacter())
 						and inside(zone, root.Position)
 					then
 						seen[zone] = true
