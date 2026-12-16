@@ -1,0 +1,10 @@
+[package]
+name = "luau-runner"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Tiny headless Luau interpreter used only to run TIMEFOLD's pure-logic unit tests
+# outside Roblox Studio. It does NOT emulate the Roblox engine.
+[dependencies]
+mlua = { version = "0.10", features = ["luau", "vendored"] }

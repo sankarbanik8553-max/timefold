@@ -1,0 +1,66 @@
+{
+  "name": "Timefold",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      },
+      "$properties": {
+        "EnableMouseLockOption": false,
+        "CameraMaxZoomDistance": 60,
+        "CharacterJumpPower": 50,
+        "CharacterWalkSpeed": 16
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false,
+        "RespawnTime": 1
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": false,
+        "Gravity": 196.2
+      }
+    },
+    "SoundService": {
+      "Music": {
+        "$className": "SoundGroup",
+        "$properties": {
+          "Volume": 0.6
+        }
+      },
+      "SFX": {
+        "$className": "SoundGroup",
+        "$properties": {
+          "Volume": 0.8
+        }
+      },
+      "Ambience": {
+        "$className": "SoundGroup",
+        "$properties": {
+          "Volume": 0.5
+        }
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future"
+      }
+    }
+  }
+}
